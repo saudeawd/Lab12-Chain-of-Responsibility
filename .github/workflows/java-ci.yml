@@ -1,0 +1,36 @@
+name: Java CI
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - uses: actions/checkout@v3
+    
+    - name: Set up JDK 11
+      uses: actions/setup-java@v3
+      with:
+        java-version: '11'
+        distribution: 'temurin'
+        cache: 'maven'
+    
+    - name: Test Task 1 - Chain of Responsibility
+      run: |
+        cd task1-chain
+        mvn test
+    
+    - name: Test Task 2 - Stamping API
+      run: |
+        cd task2-stamping
+        mvn test
+    
+    - name: Build all projects
+      run: |
+        mvn compile -f task1-chain/pom.xml
+        mvn compile -f task2-stamping/pom.xml

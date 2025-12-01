@@ -1,0 +1,7 @@
+stamping/api/Group.class
+stamping/api/Signature.class
+stamping/api/Task.class
+stamping/visitor/StampingVisitor.class
+stamping/api/StampedTask.class
+stamping/Main.class
+stamping/visitor/TaskVisitor.class

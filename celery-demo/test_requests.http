@@ -1,0 +1,15 @@
+POST http://localhost:5004/tasks
+Content-Type: application/json
+
+{"type": 2}
+
+###
+
+GET http://localhost:5004/tasks/task_123456
+
+###
+
+POST http://localhost:5004/tasks
+Content-Type: application/json
+
+{"type": 1, "data": "test"}
